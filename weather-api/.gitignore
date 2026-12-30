@@ -1,0 +1,9 @@
+data/
+.state/
+.env.*
+.env
+*.pem
+*.key
+*.p8
+*.cache/
+node_modules/

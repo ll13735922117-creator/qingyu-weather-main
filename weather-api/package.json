@@ -1,0 +1,15 @@
+{
+  "name": "qingyu-weather-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared QWeather cache for 晴屿天气. Holds the API credential on the server.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/map.test.js test/provider.test.js test/server.test.js test/frontend.test.js",
+    "test:browser": "node test/browser-smoke.cjs"
+  }
+}
