@@ -1,0 +1,43 @@
+晴屿天气 · 国内地点数据说明
+
+地点使用代表坐标，取整到约 0.001 度。范围较大的景区只选一处代表点。
+天气为该点附近的模式预报，不能代替景区实测。山顶、水边与城区的实际天气可能有差异。
+地标为风格化微缩场景，区县没有专属场景时标记为城区或公园印象。
+
+景区坐标表
+部分代表坐标参考 LoreRoutes / tuansuwu 的 China 5A Scenic Areas。晴屿天气对其进行筛选、取整和部分点位修正，增加独立目的地、中文简称、场景说明和关键词。整理后的景区数据表沿用 CC BY-SA 4.0。
+原始数据 https://github.com/tuansuwu/china-5a-scenic-areas
+数据下载 https://qingyutianqi.com/journeys.json
+许可 https://creativecommons.org/licenses/by-sa/4.0/
+各列依次为拼音、名称、省区、所属城市或地区、纬度千分之一度、经度千分之一度、场景一类型、场景一名称、场景二类型、场景二名称、搜索别名。
+景区名称核对参考 https://zwfw.mct.gov.cn/wycx/5ajlyjq/
+收录不表示任何景区等级或推荐排名。
+
+区县地名
+区县索引由晴屿天气筛选、简称处理和拼音匹配，中心点取整。
+区县名称及拼音参考 https://github.com/xiangyuecn/AreaCity-JsSpider-StatsGov
+代表点参考 https://geo.datav.aliyun.com/areas_v3/bound/infos.json
+交叉核对 https://github.com/simonkuang/cn-pcas-geo
+区县目录用于天气查询，可能滞后于行政区变更，不作区划依据。
+
+MIT License
+
+Copyright (c) 2019 xiangyuecn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
