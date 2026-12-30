@@ -1,11 +1,11 @@
-const name='qingyu-primary-c5b6419d782c'
+const name='qingyu-primary-78af961c13f4'
 const root=new URL('./',self.registration.scope)
 const core=['./','app.webmanifest','favicon-64.png','apple-touch-icon.png','icon-192.png','icon-512.png','engine.js','place-search.js']
-const version='c5b6419d782c'
+const version='78af961c13f4'
 const key=path=>new URL(path,root).href
 async function prepare(){
  const bucket=await caches.open(name)
- const valid=async app=>app.ok&&app.headers.get('content-type')?.includes('text/html')&&(await app.clone().text()).includes('qingyu-primary-c5b6419d782c')
+ const valid=async app=>app.ok&&app.headers.get('content-type')?.includes('text/html')&&(await app.clone().text()).includes('qingyu-primary-78af961c13f4')
  let app=await fetch(root.href,{cache:'default',redirect:'error'})
  if(!await valid(app)){
    if(app.status===403)throw Error('Page not accessible')
