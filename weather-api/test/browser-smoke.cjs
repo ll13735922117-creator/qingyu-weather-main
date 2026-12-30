@@ -91,7 +91,8 @@ async function run() {
         }
         if (u.pathname === "/engine.js") {
           engines++;
-          if (route === "/go/" && !u.searchParams.has("retry")) return r.abort();
+          if (route === "/go/" && engines === 1 && !u.searchParams.has("retry")) return r.abort();
+          if (route === "/go/" && engines === 2 && u.searchParams.get("retry") !== "1") errors.push("Missing retry marker");
         }
         return r.continue();
       });
@@ -139,10 +140,20 @@ async function run() {
             await page.locator("#online").click();
             await page.waitForSelector("#geo-credit:visible");
             assert.match(await page.locator("#geo-attributions").innerText(), /qweather/);
+          } else {
+            await page.reload();
+            await page.waitForSelector(".place-details #source:visible");
+            await page.waitForSelector("#outlook:visible");
+            assert.match(await page.locator("#source").innerText(), /缓存天气/);
+            const badge = await page.locator("#source").boundingBox();
+            const outlook = await page.locator("#outlook").boundingBox();
+            assert.ok(badge.y + badge.height <= outlook.y, "cached status must stay above the forecast hint");
+            console.log("PASS mobile cached status and weather change hint do not overlap");
           }
         }
         assert.deepEqual(errors, []);
-        console.log("PASS", route, mobile ? "24 hours, 7 days" : "3D, rain/snow/clear, cities, 7 days, engine attempts " + engines);
+        console.log("PASS", route, mobile ? "24 hours, 7 days" : "3D, rain/snow/clear, cities, 7 days" +
+          (route === "/go/" ? ", recovered from first engine failure" : ""));
       } catch (e) {
         console.error(route, errors, (await page.locator("body").innerText()).slice(0,420));
         throw e;
